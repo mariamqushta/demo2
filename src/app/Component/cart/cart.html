@@ -1,0 +1,68 @@
+<!-- <div style="border: 2px solid red;  margin: 10px auto; width: 60%;">
+   <p>Today is {{today | date}}</p>
+   <p>Or if you prefer, {{today | date:'fullDate'}}</p>
+   <p>The time is {{today | date:'medium'}}</p>
+</div>
+<div style="border: 2px solid blue;margin: 10px auto; width: 60%;">
+    {{productlist|json}}
+</div> -->
+<!-- 
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">name</th>
+      <th scope="col">Price</th>
+      <th scope="col">img</th>
+      <th scope="col">Quantinty</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(p of productlist; track p.id ){
+    <tr>
+      <td appBox>{{p.name}}</td>
+      <td>{{p.price|currency}}</td>
+      <td><img src="{{p.img}}" style="width: 50px;height: 50px;"></td>
+      @switch (p.Quantinty) {
+        @case (0) {
+            <td class="bg-danger">out of stoce</td>
+        }  @case (1) {
+            <td class="bg-warning">last item</td>
+        }@default {
+            <td>{{p.Quantinty}}</td>
+        }
+      }
+    </tr>
+    }
+ 
+  </tbody>
+</table> -->
+
+
+
+<div class="container row m-auto" >
+      @for(p of filteredlist; track p.id ){
+  <div class="col-lg-4 col-md-6 col-12 p-3">
+     <div class="card"  style="width: 18rem;">
+  <img src="{{p.img}}" class="card-img-top" alt="..." style="height: 160px;">
+  <div class="card-body">
+    <h5 class="card-title">{{p.name}}</h5>
+    <p class="card-text">{{p.price}}</p>
+          @switch (p.Quantinty) {
+        @case (0) {
+            <p class="bg-danger">out of stoce</p>
+        }  @case (1) {
+            <p class="bg-warning">last item</p>
+        }@default {
+            <p>{{p.Quantinty}}</p>
+        }
+      }
+      <input type="number" appBox #inputReference>
+    <button class="btn btn-primary" (click)="calucateprice(inputReference.value,p)" >buy</button>
+  </div>
+</div>
+  </div>}
+</div>
+
+<div>
+
+</div>

@@ -1,0 +1,11 @@
+<select [(ngModel)]="selectedId" class="form-select">
+    @for(c of categorylist ; track c.id){
+        <option value="{{c.id}}">{{c.name}}</option>
+    }
+</select>
+
+<app-cart [sendedId]="selectedId" (sendedTotal)="Ontatal($event)"></app-cart>
+
+<div>
+    <h2>{{Total}}</h2>
+</div>
