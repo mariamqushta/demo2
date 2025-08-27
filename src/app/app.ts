@@ -1,13 +1,15 @@
 import { Component, signal } from '@angular/core';
-import { Cart } from './Component/cart/cart';
-import { Parent } from './Component/parent/parent';
+import { RouterOutlet, RouterLink } from '@angular/router';
 
+import { Navebar } from './Component/navebar/navebar';
+import { Footer } from './Component/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [Parent],
+  standalone: true,
+  imports: [Navebar, Footer, RouterOutlet, RouterLink],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
 export class App {
   protected readonly title = signal('Demo2');

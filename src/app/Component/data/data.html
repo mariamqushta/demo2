@@ -1,0 +1,22 @@
+<button class="btn btn-primary" (click)="load()">load data</button>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">UserId</th>
+      <th scope="col">id</th>
+      <th scope="col">title</th>
+      <th scope="col">body</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(p of posts; track p.id ){
+    <tr>
+      <td>{{p.userId}}</td>
+      <td>{{p.id}}</td>
+      <td>{{p.title}}</td>
+      <td>{{p.body}}</td>
+    </tr>
+    }
+ 
+  </tbody>
+</table>

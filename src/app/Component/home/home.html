@@ -1,0 +1,38 @@
+<!-- <div style="border: 2px solid red;  margin: 10px auto; width: 60%;">
+   <p>Today is {{today | date}}</p>
+   <p>Or if you prefer, {{today | date:'fullDate'}}</p>
+   <p>The time is {{today | date:'medium'}}</p>
+</div>
+<div style="border: 2px solid blue;margin: 10px auto; width: 60%;">
+    {{productlist|json}}
+</div>  -->
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">name</th>
+      <th scope="col">Price</th>
+      <th scope="col">img</th>
+      <th scope="col">Quantinty</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(p of productlist; track p.id ){
+    <tr>
+      <td appBox>{{p.name}}</td>
+      <td>{{p.price|currency}}</td>
+      <td><img src="{{p.img}}" style="width: 50px;height: 50px;"></td>
+      @switch (p.Quantinty) {
+        @case (0) {
+            <td class="bg-danger">out of stoce</td>
+        }  @case (1) {
+            <td class="bg-warning">last item</td>
+        }@default {
+            <td>{{p.Quantinty}}</td>
+        }
+      }
+    </tr>
+    }
+ 
+  </tbody>
+</table>
